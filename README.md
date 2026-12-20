@@ -55,7 +55,7 @@ Stack: Vite + TypeScript (strict), bez frameworku, canvas 2D, `vite-plugin-pwa`,
   `playMove()` vrací seznam kroků, které renderer jen přehrává.
 - `src/render/` – canvas renderer, sprity dílků, částice, efekty, kolečko se zvířátkem.
 - `src/input/` – tažení, klepání, klávesnice. `src/ui/` – obrazovky a HUD. `src/audio/` – syntetizované zvuky.
-- `src/kit/` – sdílený g92 kit (vendorovaná kopie z `menu/kit`, needitovat – `bash ../menu/kit/sync.sh spojovacka`).
+- `src/kit/` – sdílený g92 kit (vendorovaná kopie z `g92-kit` v repu `garon`, needitovat – `bash ~/AI/Garon/g92-kit/kit/sync.sh spojovacka`).
 - `scripts/e2e-*.mjs` – headless kontrola (screenshoty, skutečné tahy myší/klávesnicí, dohrání úrovně).
 
 Postup se ukládá do `localStorage` (`g92:spojovacka:*`); starý záznam z původní verze (`spojovacka:v1` –
