@@ -129,6 +129,22 @@ function meadow(w: number, turn: number): (G | G[])[] {
   return out;
 }
 
+/** The blanket from below in a few strips: nobody sees it, but it throws the shadow of the whole sheet. */
+function under(u0: number, u1: number): G {
+  const rows = [HALF, HALF - 0.08, HALF - 0.17, HALF - 0.35];
+  const v = [...rows.map((r) => -r), ...rows.reverse()];
+  const pos: number[] = [];
+  for (let i = 1; i < v.length; i++) {
+    const [a, b] = [v[i - 1]!, v[i]!];
+    const [ya, yb] = [drop(a) - 0.03, drop(b) - 0.03];
+    pos.push(u0, ya, a, u1, ya, a, u0, yb, b, u1, ya, a, u1, yb, b, u0, yb, b);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.computeVertexNormals();
+  return g;
+}
+
 /** One fabric with its seams, borders and what grows on it. */
 function sheet(w: number): THREE.Group {
   const { cloth: [color, stuff, more], line } = SHEETS[w]!;
@@ -152,8 +168,11 @@ function sheet(w: number): THREE.Group {
   }
   const m = new THREE.Mesh(sew(parts.map((p) => [p].flat()).flat()), cloth());
   m.name = `sheet ${w}`;
-  m.castShadow = m.receiveShadow = true;
-  g.add(m);
+  m.receiveShadow = true;
+  const lining = new THREE.Mesh(sew([cut(under(u0, u1), hem, 'felt')]), cloth());
+  lining.name = `lining ${w}`;
+  lining.castShadow = true;
+  g.add(m, lining);
   return g;
 }
 
@@ -217,7 +236,6 @@ export class Blanket {
   private readonly bosses = new Map<number, BigMoth>();
   private readonly sun: THREE.DirectionalLight;
   private readonly tool: THREE.Mesh;
-  private readonly tassels: Copies;
   private plants: THREE.Mesh[] = [];
   /** 0 = lies across the picture, 1 = goes away */
   tall = false;
@@ -243,6 +261,8 @@ export class Blanket {
   private free: View = { x: 0, y: 0, w: 1, h: 1 };
   /** units per half of the picture */
   private reach = 3;
+  /** the part of the blanket that is in the picture */
+  private readonly shown = { from: 0, to: 10 };
   hover = -1;
 
   constructor(stage: Stage, pet: PetId) {
@@ -262,9 +282,7 @@ export class Blanket {
     root.add(table);
     WORLDS.forEach((_, i) => root.add(sheet(i)));
     root.add(...this.clutter(total));
-    this.tassels = new Copies(this.tassel(), cloth(), Math.ceil(total / 0.23) * 2 + 4);
-    this.tassels.mesh.name = 'fringe';
-    root.add(this.tassels.mesh);
+    root.add(...this.fringe());
     this.tool = new THREE.Mesh(needle(), cloth());
     this.tool.castShadow = true;
     this.tool.visible = false;
@@ -273,8 +291,26 @@ export class Blanket {
     this.pet.group.scale.setScalar(0.52);
     this.pet.ahead = 0.1;
     root.add(this.pet.group);
-    for (let i = 0; i < total / 0.23; i++) for (const s of [-1, 1]) this.tassels.add(M.compose(P.set(i * 0.23 + 0.115, -0.13, s * (HALF + 0.02)), Q.setFromEuler(E.set(0, (s > 0 ? 0 : Math.PI) + (rnd(i, s) - 0.5) * 0.5, 0)), S.setScalar(0.9 + rnd(i, 8) * 0.25)), 0);
-    this.tassels.done();
+  }
+
+  /** Every fabric has its own, so only what is in the picture gets drawn. */
+  private fringe(): THREE.Object3D[] {
+    const one = this.tassel();
+    const [step, n] = [0.23, Math.ceil(LONG / 0.23)];
+    return WORLDS.map((_, w) => {
+      const c = new Copies(w ? one.clone() : one, cloth(), n * 2);
+      for (let i = 0; i < n; i++) {
+        const u = w * LONG + (i + 0.5) * step;
+        if (u > (w + 1) * LONG) break;
+        const k = w * 100 + i;
+        for (const s of [-1, 1]) c.add(M.compose(P.set(u, -0.13, s * (HALF + 0.02)), Q.setFromEuler(E.set(0, (s > 0 ? 0 : Math.PI) + (rnd(k, s) - 0.5) * 0.5, 0)), S.setScalar(0.9 + rnd(k, 8) * 0.25)), 0);
+      }
+      c.done();
+      c.mesh.name = 'fringe';
+      c.mesh.computeBoundingSphere();
+      c.mesh.frustumCulled = true;
+      return c.mesh;
+    });
   }
 
   /** A knot with strands, as few triangles as it takes: there are hundreds of them. */
@@ -292,7 +328,7 @@ export class Blanket {
     return sew([cut(g, '#f8edd6', 'satin'), cut(place(ball(0.045, 1), { z: 0.06, y: -0.01, sx: 0.9 }), '#f8edd6', 'satin')]);
   }
 
-  /** What grandma left on the table. */
+  /** What grandma left on the table, in small heaps: only those in the picture get drawn. */
   private clutter(total: number): THREE.Mesh[] {
     let list: G[] = [];
     const out: THREE.Mesh[] = [];
@@ -321,12 +357,16 @@ export class Blanket {
       put(spool(pick(0)), u + 1.2, -row, { s: 1.25, ry: w });
       put(spool(pick(1), 0.6), u + 1.95, -row - 0.35, { s: 1.1, ry: w + 2 });
       put(scissors(), u + 3.7, -row - 0.2, { s: 1.15, ry: 0.9 + w * 0.7, flat: true });
+      done();
       put(w % 2 ? tapeMeasure() : pincushion(), u + 5.7, -row, { s: 1.25, ry: 0.3 });
       put([thimble().translate(0, 0.22, 0)], u + 7.2, -row - 0.1, { s: 1.4 });
-      put(spool(pick(2)), u + 7.9, row, { s: 1.2, ry: w * 1.4 });
+      done();
       put(w % 2 ? pincushion() : tapeMeasure(), u + 2.0, row + 0.1, { s: 1.2, ry: -0.2 });
+      list.push(spilled(w + 1, 9, 0.75).translate(u + 3.6, -0.265, row + 0.05));
+      done();
       put(knitting(['#d8648f', '#e0a24a', '#5fa6a8', '#c94a4f', '#7a6bb8'][w]), u + 5.0, row + 0.15, { s: 1.1, ry: w });
-      list.push(spilled(w + 1, 9, 0.75).translate(u + 3.6, -0.265, row + 0.05), spilled(w + 7, 6, 0.55).translate(u + 6.6, -0.265, row));
+      put(spool(pick(2)), u + 7.9, row, { s: 1.2, ry: w * 1.4 });
+      list.push(spilled(w + 7, 6, 0.55).translate(u + 6.6, -0.265, row));
       done();
     }
     return out;
@@ -594,6 +634,17 @@ export class Blanket {
     camera.far = dist + 34;
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
+    const { shown } = this;
+    if (tall) {
+      const half = (camera.fov * Math.PI) / 360;
+      const { y: cy, z: cz } = camera.position;
+      // things stand up to a unit high in front of the lower edge
+      shown.from = -(cz - (cy - 1) / Math.tan(pitch + half)) - 0.9;
+      shown.to = -(cz - cy / Math.tan(pitch - half)) + 0.9;
+    } else {
+      shown.from = eye.u - this.reach - 1.6 - eye.near * 5;
+      shown.to = eye.u + this.reach + 1.6 + eye.near * 5;
+    }
     // shadows wander with the picture in whole steps, so their edges do not swim
     const c = this.sun.shadow.camera;
     const reach = Math.max(4, Math.min(11, this.reach * 1.25 + 1.5)) * (1 - eye.near * 0.35);
@@ -630,8 +681,7 @@ export class Blanket {
     // figures turn to the viewer although the blanket is turned
     const back = tall ? -Math.PI / 2 : 0;
     const flatX = -Math.PI / 2;
-    const half = this.reach + 1.6;
-    const seen = (u: number): boolean => (tall ? u > this.eye.u - 9 && u < this.eye.u + 15 : Math.abs(u - this.eye.u) < half + this.eye.near * 5);
+    const seen = (u: number): boolean => u > this.shown.from && u < this.shown.to;
 
     let built = false;
     for (let id = 0; id < COUNT; id++) {
@@ -776,15 +826,14 @@ export class Blanket {
   dispose(): void {
     for (const f of this.figures.values()) f.dispose();
     for (const b of this.bosses.values()) b.dispose();
-    for (const c of [...this.copies.values(), this.tassels]) {
-      c.mesh.geometry.dispose();
-      c.mesh.dispose();
-    }
     this.pet.dispose();
     this.effects.dispose();
     this.glowing.dispose();
     this.flapping.dispose();
-    this.root.traverse((o) => o instanceof THREE.Mesh && o.geometry.dispose());
+    this.root.traverse((o) => {
+      if (o instanceof THREE.Mesh) o.geometry.dispose();
+      if (o instanceof THREE.InstancedMesh) o.dispose();
+    });
     this.sun.shadow.map?.dispose();
     this.sun.dispose();
   }

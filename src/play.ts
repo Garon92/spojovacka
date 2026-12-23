@@ -330,9 +330,12 @@ export class Play {
       this.wish({ id: drag.id });
     } else if (was && was.x === cell.x && was.y === cell.y) this.cloth.picked = null;
   }
-  cancel(): void {
+  /** Was anything held? */
+  cancel(): boolean {
+    const held = !!this.cloth.picked;
     this.drag = null;
     this.cloth.picked = null;
+    return held;
   }
   /** Something that goes off when it is touched? */
   private special(id: number): boolean {

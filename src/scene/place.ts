@@ -138,8 +138,8 @@ export class Place {
     this.effects.update(dt);
     this.look();
     this.backdrop.update(dt);
-    // what is out of focus may be a little late
-    if (this.odd++ % 2 === 0) this.soft.draw(this.stage.renderer, this.backdrop.scene, this.backdrop.camera);
+    // what is out of focus may be a little late, on slow machines even more
+    if (this.odd++ % (4 - this.stage.level) === 0) this.soft.draw(this.stage.renderer, this.backdrop.scene, this.backdrop.camera);
   }
 
   /** Compiles everything while nobody looks. */

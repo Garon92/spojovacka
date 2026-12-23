@@ -17,6 +17,8 @@ export class Input {
   onWay: (w: Way) => void = () => {};
   onPick: () => void = () => {};
   onPet: () => void = () => {};
+  /** put it back, or stop when nothing is held */
+  onDrop: () => void = () => {};
   onPause: () => void = () => {};
   onMenu: (a: MenuAction) => void = () => {};
   private readonly pads: { held: boolean[]; way: Way | ''; t: number }[] = [];
@@ -56,6 +58,7 @@ export class Input {
       if (this.playing) {
         if (go) this.onWay(go);
         if (hit(0)) this.onPick();
+        if (hit(1)) this.onDrop();
         if (hit(2) || hit(3) || hit(5) || hit(7)) this.onPet();
         if (hit(9)) this.onPause();
       } else {

@@ -193,6 +193,8 @@ export class App {
     this.opened = null;
     await open;
   }
+  private shaded: unknown = null;
+  private beat = 0;
   /** what waits for the zip */
   private opened: (() => void) | null = null;
 
@@ -222,7 +224,12 @@ export class App {
       run();
     }
     const p = this.place;
-    if (p) this.stage.render(p.scene, p.camera as THREE.PerspectiveCamera);
+    if (!p) return;
+    // slow machines get new shadows only sometimes
+    const { level, renderer } = this.stage;
+    renderer.shadowMap.autoUpdate = level === 2 || p !== this.shaded || this.dirty > 0 || ++this.beat % (3 - level) === 0;
+    this.shaded = p;
+    this.stage.render(p.scene, p.camera as THREE.PerspectiveCamera);
   }
   /** full pages cover the picture, sheets stop the game */
   private get still(): boolean {
@@ -280,7 +287,7 @@ export class App {
       this.result.show(p as Outcome);
       this.arrange();
     } });
-    ui.screen('hra', { el: this.hud.el, back: () => this.pause() });
+    ui.screen('hra', { el: this.hud.el, back: () => this.stop() });
     ui.screen('konec', { el: this.ending.el, back: () => this.leave() });
     ui.screen('vysivani', { el: this.gallery.el, back: () => void this.home(), enter: () => this.gallery.show(save) });
     ui.screen('den', { el: this.calendar.el, back: () => void this.home(), enter: (p) => {
@@ -348,6 +355,7 @@ export class App {
     const { input, ui } = this;
     ui.guard(() => ui.current === 'hra' && !!this.play?.running && this.job.kind !== 'kriz');
     input.onPause = () => this.pause();
+    input.onDrop = () => this.stop();
     input.onMenu = (a) => {
       const way = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] } as const;
       if (a === 'press') ui.press();
@@ -485,6 +493,10 @@ export class App {
     this.save.commit('moves');
   }
 
+  /** Back during a game: a held button is put down first. */
+  private stop(): void {
+    if (!this.play?.cancel()) this.pause();
+  }
   pause(): void {
     const { ui, play, job } = this;
     if (ui.current !== 'hra' || ui.covered || !play || play.ended || this.turning) return;
