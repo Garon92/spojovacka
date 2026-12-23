@@ -6,11 +6,15 @@ import { BigMoth } from '../src/scene/bigmoth';
 import { clock, cloth, cut, sew, type G } from '../src/scene/fabric';
 import { moth, pin, slider, teeth, toy, TOYS, yarn } from '../src/scene/obstacles';
 import { Pet } from '../src/scene/pets';
+import { glasses, hoop, knitting, Machine, pincushion, scissors, spool, star, tapeMeasure, tea, thimble, workbox } from '../src/scene/tools';
 import { Wheel } from '../src/scene/wheel';
 import { bench } from './bench';
 
-const what = new URLSearchParams(location.search).get('co') ?? 'prekazky';
+const q = new URLSearchParams(location.search);
+const what = q.get('co') ?? 'prekazky';
 const SETS: Record<string, () => { list: G[]; cols: number }> = {
+  stroj: () => ({ list: [], cols: 4 }),
+  naradi: () => ({ list: [spool('#e2453c'), scissors(), tapeMeasure(), pincushion(), star(), star(false), [...hoop(0.4).ring, hoop(0.4).cloth], tea(), glasses(), workbox(), knitting(), [thimble()]].map((g, i) => (i === 11 ? g[0]! : sew(g)).rotateX([1, 4, 5, 6].includes(i) ? 0 : 0.5).scale(0.62, 0.62, 0.62)), cols: 4 }),
   prekazky: () => ({ list: [yarn(1), yarn(2), yarn(3), pin(), moth(), teeth(['#d9483f', 'canvas', { fine: 0.6 }]), slider(), ...TOYS.map(toy)], cols: 4 }),
 };
 const pets = what === 'zviratka' ? PETS.map((p) => new Pet(p.id)) : [];
@@ -44,6 +48,15 @@ figures.forEach((p, i) => {
   p.mood = i % 2 ? 'run' : 'sit';
   p.speed = 2;
 });
+if (what === 'stroj') {
+  const m = new Machine();
+  m.speed = 2;
+  m.group.scale.setScalar(0.7);
+  m.group.position.set(-0.2, -0.75, 1);
+  m.group.rotation.y = -0.4;
+  scene.add(m.group);
+  each((dt) => m.update(dt));
+}
 each((dt) => {
   clock.value += dt;
   for (const p of figures) p.update(dt);
