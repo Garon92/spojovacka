@@ -60,6 +60,8 @@ function winding(color: string): G {
 
 export class Wheel {
   readonly group = new THREE.Group();
+  /** with the plank it stands on */
+  readonly size = { w: 3.25, h: 2.85, x: 0.42, y: -0.22 };
   pet: Pet;
   private readonly wheel = new THREE.Group();
   private readonly spool = new THREE.Group();

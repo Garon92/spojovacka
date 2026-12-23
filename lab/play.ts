@@ -12,7 +12,7 @@ import { bench } from './bench';
 const q = new URLSearchParams(location.search);
 const level = LEVELS[Number(q.get('uroven') ?? 1) - 1]!;
 const { stage, each, scene, camera } = bench({ background: '#000' });
-const place = new Hanging(stage, WORLDS[level.world]!.id, (q.get('zvire') ?? 'myska') as PetId);
+const place = new Hanging(stage, WORLDS[level.world]!.id, { kind: 'wheel', pet: (q.get('zvire') ?? 'myska') as PetId });
 place.backdrop.stand(Array.from({ length: level.id }, (_, i) => i));
 const g = start(level, Number(q.get('seme') ?? 5), (q.get('zvire') ?? 'myska') as PetId);
 if (q.has('nabito')) g.pet!.charge = g.pet!.need;
@@ -25,7 +25,7 @@ const p = place.lay(g, {
   points: () => {},
   shake: () => {},
   wound: (n) => place.wheel?.wind(n),
-  pet: () => [place.wheel!.group.position.x, place.wheel!.group.position.y],
+  pet: () => place.beside,
   boss: () => {},
 });
 Object.assign(window, { place, g, p, log });

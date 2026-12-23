@@ -8,7 +8,7 @@ import { contours, puffy } from './puff';
 
 type Look = readonly [ch: string, color: string, stuff: Stuff, thread: string, more?: Cut];
 const LOOK: readonly Look[] = [
-  ['S', '#e2453c', 'canvas', '#ffffff', { print: 'gingham', ink: '#ffd9cc', repeat: 0.3 }],
+  ['S', '#d8352e', 'canvas', '#fff3e2', { print: 'gingham', ink: '#f58a78', repeat: 0.3 }],
   ['P', '#4a78b8', 'denim', '#ffc95a', { ink: '#c7d8ea' }],
   ['O', '', 'brass', ''],
   ['J', '#4fa35a', 'cord', '#eaf7c9'],
@@ -62,7 +62,8 @@ export function logo(): Stuffed[] {
       g = round(i === 2 ? '#ffc328' : '#3d9bea', stuff, i === 2 ? '#c5362e' : '#fff7ea');
       out = { w: 0.74, h: 0.74, y: 0.33 };
     } else {
-      const p = pillow(ch, 1, color, stuff, thread, more);
+      // the little hook makes it taller than the others
+      const p = pillow(ch, ch === 'Č' ? 0.9 : 1, color, stuff, thread, more);
       g = p.geometry;
       out = p;
     }

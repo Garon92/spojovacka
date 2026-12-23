@@ -172,7 +172,7 @@ function plain(color: number): G[] {
   return [cut(moulded(o, [[0.02, 0], [0, 0.04], [0.03, 0.11], [0.09, 0.12], [0.13, 0.085], [0.6, 0.08, true]]), COLOR[color]!, STUFF[color]!), ...[-0.075, 0.075].map((x) => cut(place(disc(0.04, 8), { x, z: 0.088 }), '#3a2430', 'matt'))];
 }
 
-const DOTS: Dye = ['#2f8f8a', 'varnish'];
+const DOTS: Dye = ['#1f7f7a', 'enamel'];
 /** Old sewing machine with a wheel; `work` turns it. Its needle is at x −0.98. */
 export class Machine {
   readonly group = new THREE.Group();
@@ -189,7 +189,7 @@ export class Machine {
       m.castShadow = m.receiveShadow = true;
       return m;
     };
-    const d: Dye = [color, 'varnish'];
+    const d: Dye = [color, 'enamel'];
     const gold = (g: G): G => cut(g, '#f0c766', 'brass');
     this.group.add(
       mesh([
