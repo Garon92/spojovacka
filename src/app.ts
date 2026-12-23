@@ -234,8 +234,8 @@ export class App {
       const c = this.ui.current;
       const panel = c === 'uroven' ? this.card.panel : c === 'vysledek' ? this.result.panel : null;
       if (!panel) this.blanket.arrange(w, ht, { x: 0, y: tall ? 0 : ht * 0.09, w, h: tall ? ht : ht * 0.89 });
-      else if (tall) this.blanket.arrange(w, ht, { x: 0, y: 30, w, h: Math.max(200, ht - panel.offsetHeight - 40) });
-      else this.blanket.arrange(w, ht, { x: 0, y: ht * 0.04, w: Math.max(200, w - panel.offsetWidth - 30), h: ht * 0.92 });
+      else if (tall) this.blanket.arrange(w, ht, { x: 0, y: 30, w, h: Math.max(200, ht - rect(panel).h - 40) });
+      else this.blanket.arrange(w, ht, { x: 0, y: ht * 0.04, w: Math.max(200, w - rect(panel).w - 30), h: ht * 0.92 });
       if (c === 'deka') this.map.size();
     }
     this.play?.arrange(w, ht);

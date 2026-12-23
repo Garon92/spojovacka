@@ -521,8 +521,9 @@
 .patch.is-fresh { animation: stamp 0.55s cubic-bezier(0.3, 0, 0.3, 1); }
 @keyframes stamp { 0% { scale: 3.4; rotate: -24deg; opacity: 0; } 55% { scale: 0.9; rotate: 3deg; opacity: 1; } 75% { scale: 1.08; } }
 @media (orientation: landscape) {
-  .page__in--day { grid-template-columns: auto minmax(0, 470px); align-items: center; align-content: center; justify-content: center; gap: 5vw; }
+  .page__in--day { grid-template-columns: auto auto; align-items: center; align-content: center; justify-content: center; gap: 5vw; }
   .today { flex-direction: column; text-align: center; }
+  .month { width: min(470px, 52vw); }
   .today__text { justify-items: center; }
   .today__patch { font-size: clamp(110px, 34vh, 260px); }
   .day .patch { font-size: clamp(30px, 8.6vh, 58px); }
@@ -610,4 +611,15 @@
   :is(.sheet--granny, .sheet--machine) .offer > :first-child { grid-column: 1; grid-row: 1 / span 4; align-self: center; width: 128px; height: 128px; margin: 0; font-size: 128px; }
   .sheet--lost .offer { gap: 3px; }
   .sheet--lost .offer__pets { padding: 0; gap: 0; }
+}
+
+/* ---------------------------------------------------------------- big monitors: everything printed on cloth grows with them */
+@media (min-width: 1600px) and (min-height: 860px) {
+  .title__menu, .title__tools, .head, .card, .ending, .tale__box, .tale__skip, .map__chips, .today, .month, .wall, .page__in--basket > *, .gk .gk-sheet__panel, .gk .gk-toast { zoom: 1.22; }
+  .coach, .pet { zoom: 1.12; }
+}
+@media (min-width: 2300px) and (min-height: 1250px) {
+  .title__menu, .title__tools, .head, .card, .ending, .tale__box, .tale__skip, .map__chips, .today, .month, .wall, .page__in--basket > *, .gk .gk-sheet__panel, .gk .gk-toast { zoom: 1.6; }
+  .coach, .pet { zoom: 1.4; }
+  .hud__goals, .left, .tape { zoom: 1.25; }
 }
