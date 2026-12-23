@@ -1,23 +1,31 @@
 <!doctype html>
-<html lang="cs" class="g92-game">
+<html lang="cs">
   <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8" />
     <script vite-ignore src="/prenos.js"></script>
     <link rel="canonical" href="https://garon.cz/spojovacka/" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Spojovačka – Spoj tři stejné</title>
-    <meta name="description" content="Barevná hra typu match-3: 40 úrovní ve 4 světech, rakety, bomby, duha a motýli, režim Pohoda pro nejmenší i hra na čas." />
-    <meta name="theme-color" content="#f59e0b" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="Spojovačka" />
-    <link rel="icon" href="/spojovacka/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/spojovacka/apple-touch-icon.png" />
+    <title>Spojovačka – Zašij, co sežrali moli</title>
+    <meta name="description" content="Moli sežrali babiččinu deku. Spojuj knoflíky, zašívej díry a vrať na ni celý svět: padesát děr, pět velkých molů, vyšívání, šicí stroj a každý den nová nášivka." />
+    <meta name="theme-color" content="#456a9c" />
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <style>
+      html, body { margin: 0; height: 100%; background: #456a9c; overflow: hidden; }
+      .boot { position: fixed; inset: 0; z-index: 25; display: grid; place-content: center; justify-items: center; gap: 14px; color: #fff6e2; background: #456a9c; font: 700 20px/1.4 system-ui, sans-serif; text-align: center; pointer-events: none; transition: opacity 0.3s; }
+      .boot.is-gone { opacity: 0; }
+      .boot i { width: 132px; height: 0; border-top: 5px dashed #f0a94a; border-radius: 4px; animation: nit 0.7s linear infinite; }
+      .boot.is-sorry b { font-size: 26px; }
+      .boot.is-sorry p { margin: 0; max-width: 21em; padding: 0 20px; font-weight: 500; }
+      @keyframes nit { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+      noscript { position: fixed; z-index: 30; left: 0; right: 0; bottom: 12vh; text-align: center; color: #fff6e2; font: 600 18px/1.4 system-ui, sans-serif; }
+    </style>
   </head>
-  <body class="g92-app">
-    <g92-appbar app="spojovacka" fullscreen help keys></g92-appbar>
-    <main id="app" class="app" aria-live="off"></main>
+  <body>
+    <main id="app" class="gk">
+      <canvas class="gk-stage" aria-label="Babiččina deka, knoflíky a zvířátko v kole"></canvas>
+      <div class="boot" role="status" aria-label="Navlékám nit"><i></i></div>
+    </main>
     <noscript>Spojovačka potřebuje zapnutý JavaScript.</noscript>
     <script type="module" src="/src/main.ts"></script>
   </body>

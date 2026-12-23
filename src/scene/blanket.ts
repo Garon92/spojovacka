@@ -375,6 +375,12 @@ export class Blanket {
     this.pet.mood = this.now >= COUNT ? 'sleep' : 'sit';
   }
 
+  /** The pet still stands here, the way to the next hole is not sewn yet. */
+  stay(id: number): void {
+    this.now = this.petAt = id;
+    this.sewn = WAY.at[id]!;
+    this.pet.mood = 'sit';
+  }
   /** Look at a level or anywhere. */
   look(u: number, v = 0, near = 0, cut2 = false): void {
     Object.assign(this.want, { u, v, near });

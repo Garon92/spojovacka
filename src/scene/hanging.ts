@@ -22,6 +22,8 @@ export class Hanging extends Place {
   readonly machine: Seam | null = null;
   readonly hoop: Hoop | null = null;
   patchwork: Patchwork | null = null;
+  /** how fast moves are played back */
+  pace = 1;
   private readonly helper: Companion | null = null;
 
   constructor(stage: Stage, world: WorldId, helper: Helper) {
@@ -70,7 +72,7 @@ export class Hanging extends Place {
     super.update(dt);
     const p = this.patchwork;
     if (p) {
-      p.update(dt);
+      p.update(dt * this.pace);
       p.group.rotation.y = this.calm ? 0 : this.lean.x * 0.035;
     }
     this.helper?.update(dt);

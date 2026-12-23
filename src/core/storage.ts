@@ -20,6 +20,8 @@ export interface SaveData {
   onTime: string[];
   /** pictures: how far, by index; and the fewest moves of finished ones */
   works: Record<string, number[]>;
+  /** moves already spent on unfinished ones */
+  moves: Record<string, number>;
   pictures: Record<string, number>;
   /** metres and games on the sewing machine */
   rush: { best: number; games: number; gear: number };
@@ -38,6 +40,7 @@ export const defaultSave = (): SaveData => ({
   days: {},
   onTime: [],
   works: {},
+  moves: {},
   pictures: {},
   rush: { best: 0, games: 0, gear: 1 },
   badges: {},
@@ -47,7 +50,7 @@ export const defaultSave = (): SaveData => ({
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 /** objects with free keys: taken as they are */
-const FREE = new Set(['days', 'works', 'pictures', 'badges']);
+const FREE = new Set(['days', 'works', 'moves', 'pictures', 'badges']);
 
 export function mergeDefaults<T>(base: T, src: unknown, key = ''): T {
   if (Array.isArray(base)) return (Array.isArray(src) ? src : base) as T;
@@ -60,6 +63,9 @@ export function mergeDefaults<T>(base: T, src: unknown, key = ''): T {
   }
   return (typeof src === typeof base && src !== null && src !== undefined ? src : base) as T;
 }
+
+/** keys of the game before the blanket */
+const OLD = ['levels', 'coins', 'ownedSkins', 'activeSkin', 'pieceTheme', 'hints', 'fastAnim', 'timedBest', 'relaxBest', 'relaxDiff', 'timedDiff', 'stats', 'seenTips', 'achievements', 'daily'];
 
 type Keys = keyof SaveData;
 const clean = (v: unknown, max: number): number[] => (Array.isArray(v) ? v.slice(0, LEVELS.length).map((n) => Math.max(0, Math.min(max, Math.round(Number(n) || 0)))) : []);
@@ -74,7 +80,9 @@ export class Save {
       defaults: defaultSave() as SaveData & Record<string, unknown>,
       migrate: (from, api) => {
         // the previous game had another blanket: nothing of it can be carried over
-        if (from < 3) for (const k of ['g92:spojovacka:save', 'g92:spojovacka:progress', 'g92:spojovacka:settings']) api.removeLegacy(k);
+        if (from >= 3) return;
+        for (const k of OLD) api.removeLegacy(`g92:spojovacka:${k}`);
+        api.removeLegacy('spojovacka:v1');
       },
     });
     const d = defaultSave();

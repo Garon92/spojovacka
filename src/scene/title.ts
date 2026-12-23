@@ -49,7 +49,7 @@ export class Title extends Place {
       l.group.rotation.x = -0.05;
       pivot.add(l.group);
       this.scene.add(pivot);
-      return { pivot, body: l.group, w: l.w, h: l.h, x: 0, y: 0, angle: 0, speed: 0, away: 0, hit: 0, i };
+      return { pivot, body: l.group, w: l.w, h: l.h, x: 0, y: 0, angle: 0, speed: 0, away: 1, hit: 0, i };
     });
     this.wheel = new Wheel(pet);
     this.wheel.group.add(shelf());
