@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { ball, box, cone, disc, place, rbox, ring, slab, tube, type Place } from '../kit/game/three/paint';
 import { dyed, egg, type Dye } from './animal';
-import { button, COLOR } from './buttons';
+import { COLOR, OUTLINE } from './buttons';
 import { cloth, cut, sew, type G } from './fabric';
 import { bare, circle, flat, moulded, pair, patch, pill, rod, rounded, starry, stitches, worm, type P2, type P3 } from './forms';
 
@@ -17,7 +17,7 @@ export function spool(color: string, full = 1): G[] {
     ...[0.05, 0.75].map((y) => cut(place(tube(0.3, 0.3, 0.09, 28), { y }), '#dfae73', 'wood', { fine: 0.4 })),
     ...[0.12, 0.68].map((y, i) => cut(place(tube(i ? 0.28 : 0.16, i ? 0.16 : 0.28, 0.07, 28), { y }), '#d09a5e', 'wood', { fine: 0.4 })),
     cut(place(tube(r, r, 0.5, 28), { y: 0.4 }), color, 'satin', { shade: () => 0.6 }),
-    ...many(11, (i) => cut(place(ring(r, 0.027, 30, 6), { rx: Math.PI / 2 + (i % 2 ? 0.05 : -0.05), y: 0.18 + i * 0.044 }), color, 'satin', { fine: 0.6 })),
+    ...many(11, (i) => cut(place(ring(r, 0.027, 22, 4), { rx: Math.PI / 2 + (i % 2 ? 0.05 : -0.05), y: 0.18 + i * 0.044 }), color, 'satin', { fine: 0.6 })),
     cut(place(disc(0.075, 16), { rx: -Math.PI / 2, y: 0.797 }), '#5b3a22', 'matt'),
     cut(worm([[r, 0.5, 0.02], [r + 0.12, 0.3, 0.1], [r + 0.1, 0.06, 0.25], [r + 0.32, 0.02, 0.36], [r + 0.55, 0.02, 0.24]], [0.022], 22, 6), color, 'satin'),
   ];
@@ -157,31 +157,20 @@ export function glasses(): G[] {
 
 /** Buttons spilled out of the box, lying on the table. */
 export function spilled(seed = 1, n = 9, reach = 0.8): G {
-  const list: G[] = [];
+  const list: G[][] = [];
   for (let i = 0; i < n; i++) {
     const a = i * 2.4 + seed;
     const r = reach * Math.sqrt((i + 0.4) / n);
-    list.push(place(place(button((i * 5 + seed) % 6), { s: 0.62, rz: i * 1.7 }), { rx: -Math.PI / 2, x: Math.cos(a) * r, z: Math.sin(a) * r, y: 0.005 }));
+    list.push(plain((i * 5 + seed) % 6).map((g) => place(place(g, { s: 0.66, rz: i * 1.7 }), { rx: -Math.PI / 2, x: Math.cos(a) * r, z: Math.sin(a) * r, y: 0.005 })));
   }
-  return bare2(list);
+  return sew(list);
 }
-const bare2 = (list: G[]): G => {
-  const out = new THREE.BufferGeometry();
-  const names = Object.keys(list[0]!.attributes);
-  for (const k of names) {
-    const first = list[0]!.attributes[k] as THREE.BufferAttribute;
-    const size = first.itemSize;
-    const Type = first.array.constructor as new (n: number) => THREE.TypedArray;
-    const arr = new Type(list.reduce((s, g) => s + g.attributes[k]!.count * size, 0));
-    let at = 0;
-    for (const g of list) {
-      arr.set((g.attributes[k] as THREE.BufferAttribute).array as never, at);
-      at += g.attributes[k]!.count * size;
-    }
-    out.setAttribute(k, new THREE.BufferAttribute(arr, size, first.normalized));
-  }
-  return out;
-};
+const STUFF = ['enamel', 'pearl', 'brass', 'glass', 'crystal', 'wood'] as const;
+/** A button that is seen only from afar. */
+function plain(color: number): G[] {
+  const o = OUTLINE[color]!.filter((_, i, all2) => all2.length < 26 || i % 2 === 0);
+  return [cut(moulded(o, [[0.02, 0], [0, 0.04], [0.03, 0.11], [0.09, 0.12], [0.13, 0.085], [0.6, 0.08, true]]), COLOR[color]!, STUFF[color]!), ...[-0.075, 0.075].map((x) => cut(place(disc(0.04, 8), { x, z: 0.088 }), '#3a2430', 'matt'))];
+}
 
 const DOTS: Dye = ['#2f8f8a', 'varnish'];
 /** Old sewing machine with a wheel; `work` turns it. Its needle is at x −0.98. */
