@@ -39,6 +39,8 @@ import granny from './ui/babicka.webp';
 /** what is being sewn */
 export type Job = { kind: 'dira'; id: number } | { kind: 'den'; key: string } | { kind: 'kriz'; i: number } | { kind: 'stroj' };
 type Look = 'titul' | 'deka' | 'hra';
+/** where the addresses of the game before this one lead now */
+const OLD_LINKS: Readonly<Record<string, string>> = { denni: 'den', mapa: 'deka', pohoda: 'vysivani', 'na-cas': 'stroj', zviratka: 'kosik', uspechy: 'kosik' };
 /** stitches grandma can spare */
 const SPARE = 5;
 const wait = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
@@ -381,9 +383,10 @@ export class App {
     if (this.play) this.play.place.calm = calm;
   }
 
-  /** garon.cz/spojovacka/#vysivani, #stroj, #den, #kosik, #deka */
+  /** garon.cz/spojovacka/#vysivani, #stroj, #den, #kosik, #deka; links to the old game keep their meaning */
   private hash(): boolean {
-    const id = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+    const asked = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+    const id = OLD_LINKS[asked] ?? asked;
     if (id === 'deka') {
       this.show('deka');
       this.ui.go('deka');
