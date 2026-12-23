@@ -1,67 +1,67 @@
-# Spojovačka
+# Spojovačka – Zašij, co sežrali moli
 
-Barevná hra typu **match-3** pro celou rodinu: prohazuj sousední dílky, skládej řady tří a víc stejných,
-vyráběj rakety, bomby, duhy a motýly a plň úkoly ve **40 úrovních** ve čtyřech světech.
-Součást rozcestníku [garon92.github.io](https://garon92.github.io/) (sdílený design kit g92).
+Babička ušila deku s celým světem: louku, les, zimu, moře i noc. Jenže přes léto se do ní dali moli a zbyly díry.
+Spojuj knoflíky, zašívej jednu díru po druhé a vracej na deku všechno, co na ní chybí, od slunečnice po měsíc.
 
-## Režimy
+**Hraj:** https://garon.cz/spojovacka/ (jde nainstalovat jako aplikace a pak běží i bez internetu)
 
-- **Úrovně** – mapa se 40 úrovněmi (Rozkvetlá louka, Tajemný les, Zamrzlé jezero, Hvězdná noc). Každá úroveň má
-  úkoly a omezený počet tahů, za body 1–3 hvězdy. Zbylé tahy se na konci promění v rakety (bonus).
-- **Denní výzva** – každý den jiná úloha (stejná deska pro všechny), série dní 🔥 a 🪙 50 za první splnění.
-- **Pohoda** – pro nejmenší: bez tahů, bez času, bez prohry. Na výběr 4, 5 nebo 6 barev; ruka ukazuje, kam táhnout.
-- **Na čas** – 90 sekund, co nejvíc bodů, každý odpálený speciál přidá sekundu; rekord pro každou obtížnost.
-- **Zvířátka** – kolečko se zvířátkem z původní hry (běží tím rychleji, čím víc bodů máš). Za mince 🪙 z her si koupíš
-  další zvířátka (myška, potkan, křeček, pejsek, kočička, zajíček, dinosaurus, liška).
-- **Úspěchy** – 22 odznaků (rakety, komba, řetězy, kuřátka, světy, série…) a statistiky.
+## Co ve hře je
 
-## Pravidla
+- **Deka s padesáti dírami** v pěti látkách: plátěná louka, flanelový les, pletená zima, džínové moře a sametová noc.
+  Za každou zašitou díru se na deku vrátí hračka, která se hýbe. Pět děr hlídá velký mol.
+- **Šest knoflíků**, každý jiného tvaru i materiálu, takže se poznají i bez barev.
+- **Kouzelné věci** z delších řad: jehla prošije řádek, bambule bouchne, duhové klubko vezme celou barvu a motýlek
+  doletí, kam je potřeba. Prohozením dvou kouzelných vznikne něco většího.
+- **Zlobivé věci:** klubka vlny, zipy, špendlíky, hladoví moli a plyšáci, které je potřeba dostat dolů do kapsy.
+- **Osm zvířátek** v kole. Kolo se roztáčí spojováním, a když je nabité, zvířátko pomůže, každé po svém.
+- **Vyšívání:** dvacet čtyři obrázků křížkovým stehem. Každý knoflík vyšívá svou barvou a nikam se nespěchá.
+- **Šicí stroj:** minuta, čtyři převody a co nejdelší pruh látky.
+- **Nášivka dne:** každý den jiná, stejná pro všechny, a kalendář, kam se přišívá.
+- **Hudba** ušitá z jednoho valčíku. Každá látka ho hraje po svém, místo bicích cvakají nůžky, náprstek a krabice
+  s knoflíky a spojování do ní hraje melodii.
 
-- Přetáhni dílek na souseda (nebo klepni na dva sousedy za sebou). Tři a víc stejných v řadě zmizí,
-  nad nimi se dílky sesypou a doplní nové – vznikají řetězy s násobičem bodů.
-- Každá barva má vlastní tvar (srdíčko, kolečko, hvězdička, trojúhelník, kosočtverec, čtvereček) – hratelné i pro barvoslepé.
+## Ovládání
 
-| tvar spojení | speciál | co udělá |
-|---|---|---|
-| 4 v řadě | 🚀 raketa | vyčistí celý řádek nebo sloupec |
-| L nebo T | 💣 bomba | výbuch kolem sebe (kruh o průměru 5) |
-| 5 v řadě | 🌈 duha | prohozená s dílkem odstraní všechny dílky té barvy |
-| čtverec 2×2 | 🦋 motýl | vyčistí „+“ kolem sebe a odletí k překážce/úkolu |
-
-Speciál se odpálí klepnutím nebo prohozením (stojí tah). **Komba** (prohoď dva speciály): raketa+raketa = kříž,
-raketa+bomba = 3 řádky a 3 sloupce, bomba+bomba = obří výbuch, duha+speciál = všechny dílky té barvy se promění,
-duha+duha = celá deska, motýl+raketa/bomba = motýl speciál odnese.
-
-**Překážky a úkoly:** led (1–2 vrstvy), bedny (1–3 zásahy), řetězy, díry v desce, kuřátka, která je potřeba dostat dolů,
-sbírání barev, body, odpálení speciálů.
-
-**Ovládání:** myš, dotyk i klávesnice (šipky = kurzor, Enter/mezerník = výběr, šipka = prohození, H = nápověda,
-P/Esc = pauza, M = zvuk). Když chvíli nehraješ, hra sama ukáže tah. Když na desce žádný tah není, dílky se samy zamíchají.
+| | Myš a dotyk | Klávesnice | Ovladač |
+|---|---|---|---|
+| Prohodit knoflíky | přetáhnout, nebo ťuknout na dva vedle sebe | šipky, `Mezerník` a směr | směrový kříž a `A` |
+| Odpálit kouzelnou věc | ťuknout na ni | `Mezerník` | `A` |
+| Zavolat zvířátko | tlačítko u kola | `E` | `X` nebo `Y` |
+| Vrátit zvednutý knoflík | ťuknout na něj znovu | `Esc` | `B` |
+| Pauza, zvuk | tlačítko nahoře | `Esc` nebo `P`, `M` | `Start` |
 
 ## Vývoj
 
 ```bash
 npm install
 npm run dev        # http://localhost:5177/spojovacka/
-npm run test       # Vitest – herní logika (shody, speciály, gravitace, míchání, cíle…)
+npm test           # pravidla, úrovně, režimy, zvuk a hudba
 npm run typecheck
-npm run build      # dist/ (PWA, funguje offline)
-npm run balance    # simulace (silný bot + „malý hráč“) → počty tahů a hranice hvězd (src/core/balance.json)
+npm run build      # dist/ včetně service workeru
+npm run balance    # nechá všech 50 úrovní odehrát roboty a upraví počty stehů
 ```
 
-Stack: Vite + TypeScript (strict), bez frameworku, canvas 2D, `vite-plugin-pwa`, Vitest.
+Vite a TypeScript bez frameworku, scéna v three.js (WebGL 2), vzhled a společné věci ze sdíleného kitu v `src/kit/`.
+Ten se tady needituje: mění se v `g92-kit` v repu `garon` a kopíruje skriptem `g92-kit/kit/sync.sh`.
 
-- `src/core/` – čistá herní logika bez DOM (deska, shody, speciály, gravitace, míchání, cíle, úrovně, bot).
-  `playMove()` vrací seznam kroků, které renderer jen přehrává.
-- `src/render/` – canvas renderer, sprity dílků, částice, efekty, kolečko se zvířátkem.
-- `src/input/` – tažení, klepání, klávesnice. `src/ui/` – obrazovky a HUD. `src/audio/` – syntetizované zvuky.
-- `src/kit/` – sdílený g92 kit (vendorovaná kopie z `g92-kit` v repu `garon`, needitovat – `bash ~/AI/Garon/g92-kit/kit/sync.sh spojovacka`).
-- `scripts/e2e-*.mjs` – headless kontrola (screenshoty, skutečné tahy myší/klávesnicí, dohrání úrovně).
+```
+src/
+  app.ts, play.ts     stránky a jedna hra
+  game/               pravidla: prohazování, padání, kouzelné věci, moli, úrovně, výšivky, stroj (bez obrazovky)
+  scene/              látky, knoflíky, hračky a deka; všechno je vymodelované a obarvené v kódu
+  ui/                 stránky, panely, zip a ikonky
+  audio/              nástroje, zvuky a skladby; všechno se počítá v prohlížeči, žádné nahrávky
+lab/                  dílna: jednotlivé věci zblízka, úrovně, ikonky a ikona aplikace
+```
 
-Postup se ukládá do `localStorage` (`g92:spojovacka:*`); starý záznam z původní verze (`spojovacka:v1` –
-koupená zvířátka, vzhled dílků) se automaticky převede.
+- Obrázky na tlačítkách a ikonu vytiskne sama hra: `node lab/icons.mjs` a `node lab/ikona.mjs`
+  (potřebují běžící `npm run dev`, adresu berou z proměnné `LAB`).
+- Úroveň v dílně: `/spojovacka/lab/play.html?uroven=7`, deka po dvaceti dírách: `lab/blanket.html?hotovo=20`.
+- Postup hráče je v `localStorage` pod klíči `g92:spojovacka:*`.
+- V konzoli je hra pod `window.spojovacka`.
 
-## Nasazení
+Nasazení: GitHub Actions při pushi do `main` spustí kontrolu typů, testy a build a výsledek zveřejní na GitHub Pages.
 
-GitHub Actions (`.github/workflows/deploy.yml`): typecheck → testy → build → GitHub Pages.
-V nastavení repozitáře musí být **Settings → Pages → Source: GitHub Actions**.
+---
+
+Součást rodiny her a appek na [garon.cz](https://garon.cz/).

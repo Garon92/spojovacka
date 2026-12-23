@@ -1,6 +1,7 @@
 /** Between two pages: a denim zip closes over the picture, something changes behind it and it opens again. */
 import { h } from '../kit/dom';
 import { prefersReducedMotion } from '../kit/settings';
+import { icon } from './icons';
 import denim from './latka-denim.webp';
 import sliderPng from './jezdec.webp';
 
@@ -20,6 +21,8 @@ export class Zip {
   onMove: (closing: boolean, seconds: number) => void = () => {};
   private readonly canvas = h('canvas') as HTMLCanvasElement;
   private readonly say = h('p', { class: 'label zip__say' });
+  /** shows up only when the change behind it takes long; keeps moving while the page has its hands full */
+  private readonly wait = h('div', { class: 'zip__wait' }, icon('k0'), icon('k1'), icon('k2'));
   private readonly cloth = load(denim);
   private readonly slider = load(sliderPng);
   private half: HTMLCanvasElement | null = null;
@@ -32,7 +35,7 @@ export class Zip {
   private dpr = 1;
 
   constructor() {
-    this.el.append(this.canvas, this.say);
+    this.el.append(this.canvas, this.say, this.wait);
   }
   ready(): Promise<unknown> {
     return Promise.all([this.cloth.decode(), this.slider.decode()]).catch(() => undefined);
@@ -44,10 +47,12 @@ export class Zip {
     this.el.classList.add('is-on');
     this.onMove(true, ms / 1000);
     await this.play(1, ms);
+    this.wait.classList.toggle('is-on', !text);
     // let the browser show it before anybody starts building a scene
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   }
   async open(ms = 640): Promise<void> {
+    this.wait.classList.remove('is-on');
     this.say.classList.remove('is-on');
     this.onMove(false, ms / 1000);
     if (await this.play(0, ms)) this.el.classList.remove('is-on');

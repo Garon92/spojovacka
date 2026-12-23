@@ -110,6 +110,8 @@ export const veverka: Make = () => {
   ];
 };
 
+const BELLY = { r: [0.155, 0.185, 0.1], y: 0.225, z: 0.118 } as const;
+const onBelly = (x: number, y: number): number => BELLY.z + BELLY.r[2] * Math.sqrt(Math.max(0, 1 - (x / BELLY.r[0]) ** 2 - ((y - BELLY.y) / BELLY.r[1]) ** 2));
 export const sova: Make = () => {
   const coat = d('#b0764a', 'flannel', { print: 'tartan', ink: '#e9c797', repeat: 0.34 });
   return [
@@ -128,8 +130,9 @@ export const sova: Make = () => {
       [0, 0.27, 0],
       (o, t) => { const k = Math.sin(t * 1.6) * 0.01; o.scale.set(1 + k, 1 - k, 1 + k); o.rotation.z = Math.sin(t * 0.8) * 0.03; },
       dyed(place(egg(0.24, 0.3, 0.2), { y: 0.3 }), coat),
-      // feathers on the belly in rows
-      many(3, (row) => many(4 - (row % 2), (i) => c(place(patch(rounded([[-0.052, 0.045], [-0.05, -0.03], [0, -0.062], [0.05, -0.03], [0.052, 0.045]], 0.03, 4).slice(), 0.014, 0.008), { x: (i - (3 - (row % 2)) / 2) * 0.082, y: 0.28 - row * 0.065, z: 0.185 - row * 0.022 - Math.abs(i - (3 - (row % 2)) / 2) * 0.016, rx: 0.18 + row * 0.16 }), row % 2 ? '#f3dcae' : '#fbeccb'))).flat(),
+      // a soft belly, feathers are stitched on it
+      c(place(egg(...BELLY.r, 4), { y: BELLY.y, z: BELLY.z }), '#fbeccb', 'curls', { fine: 0.4 }),
+      many(3, (row) => many(3 - (row % 2), (i) => { const [x, y] = [(i - (2 - (row % 2)) / 2) * 0.078, 0.27 - row * 0.056]; return smile(x, y, onBelly(x, y) + 0.004, 0.024, 0.02, 0.0085, '#b57a45'); })).flat(),
       [1, -1].map((s) => c(place(egg(0.105, 0.105, 0.035), { x: s * 0.095, y: 0.44, z: 0.165, ry: s * 0.25 }), '#fff6e2')),
       [1, -1].map((s) => [c(place(egg(0.068, 0.068, 0.022), { x: s * 0.093, y: 0.44, z: 0.186, ry: s * 0.25 }), '#ffb21f', 'enamel'), eye(s * 0.09, 0.44, 0.196, 0.042, { ry: s * 0.2 })]).flat(2),
       c(place(cone(0.032, 0.075, 8), { y: 0.385, z: 0.215, rx: 2.6 }), '#ef8a22'),

@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { cloth, cut, type Stuff } from '../src/scene/fabric';
 
 /** one tile of the fabric in units and in pixels, and how light its middle is */
-const LIST: readonly (readonly [Stuff, number, number, number])[] = [['felt', 1.25, 256, 236], ['canvas', 0.9, 200, 232], ['denim', 1, 220, 226], ['velvet', 1, 220, 230]];
+const LIST: readonly (readonly [Stuff, number, number, number])[] = [['felt', 1.25, 256, 236], ['canvas', 0.9, 200, 232], ['denim', 1, 220, 226]];
 const N = 256;
 const gl = document.createElement('canvas');
 const r = new THREE.WebGLRenderer({ canvas: gl, antialias: true, preserveDrawingBuffer: true });

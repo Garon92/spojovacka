@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import type { WorldId } from '../../game/levels';
 import { cloth, cut, sew, type G } from '../fabric';
-import { circle, moulded, stitches, torn, type P3 } from '../forms';
+import { circle, moulded, stitches, type P3 } from '../forms';
 import { place } from '../../kit/game/three/paint';
 import type { Dye } from '../animal';
 import type { Make } from './kit';
@@ -65,7 +65,12 @@ const GROUND: Record<WorldId, readonly [Dye, string]> = {
 /** The round patch on which a thing stands, lying flat, its top is at y = 0. */
 export function ground(world: WorldId, seed = 1, r = 0.66): G {
   const [[color, stuff, more], thread] = GROUND[world];
-  const line = torn(circle(r, 46), 0.022, seed);
+  // cut by hand: the edge wanders in soft waves
+  const line = circle(r, 60).map(([x, y]) => {
+    const a = Math.atan2(y, x);
+    const k = 1 + 0.016 * Math.sin(a * 3 + seed * 1.7) + 0.012 * Math.sin(a * 5 + seed * 4.1) + 0.007 * Math.sin(a * 9 + seed * 2.3);
+    return [x * k, y * k] as const;
+  });
   const inner = line.map(([x, y]): P3 => [x * 0.9, y * 0.9, 0.002]);
   return sew([cut(moulded(line, [[0, -0.07], [0, -0.035], [0.02, -0.008], [0.05, 0], [0.5, 0, true]]), color, stuff, more), cut(stitches(inner, { closed: true, long: 0.07, gap: 0.05, r: 0.012, lift: 0.8 }), thread, 'satin', { fine: 0.6 })].map((g) => place(g, { rx: -Math.PI / 2 })));
 }

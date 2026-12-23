@@ -40,7 +40,7 @@ export const MOODS: Record<WorldId, Mood> = {
   louka: { sky: ['#e8f6e2', '#bfe6f2', '#7cc6ea'], sun: '#fff0cf', power: 2.7, from: [-5, 8, 7], fill: 0.75, skylight: '#e2f3ff', floor: '#a9c879', haze: ['#e6f3e4', 0.16], hero: [3.6, 1.35, -14.6, 3.6] },
   les: { sky: ['#fdeeb6', '#dfe6a4', '#a9c88a'], sun: '#ffe9b0', power: 2.5, from: [-4, 8, 3], fill: 0.6, skylight: '#e9f0c0', floor: '#7d7a44', haze: ['#f0e8b8', 0.17], hero: [2.6, 0, -4.5, 2.2] },
   zima: { sky: ['#fbdcd6', '#c9d5ee', '#7fa9d6'], sun: '#ffe2cf', power: 2.1, from: [-6, 6, 6], fill: 0.95, skylight: '#cfe2ff', floor: '#cfe0f0', haze: ['#bcd3ea', 0.2], hero: [2.9, 0, -4, 2.2] },
-  more: { sky: ['#fff0cc', '#ffd6a8', '#f7b48c'], sun: '#ffe3b8', power: 2.6, from: [-6, 6, 6], fill: 0.7, skylight: '#ffe9cf', floor: '#5f93b8', haze: ['#ffe2bd', 0.14], hero: [2.8, 0, -5.4, 2.3] },
+  more: { sky: ['#fff0cc', '#ffd6a8', '#f7b48c'], sun: '#ffe3b8', power: 2.6, from: [-6, 6, 6], fill: 0.7, skylight: '#ffe9cf', floor: '#5f93b8', haze: ['#ffe2bd', 0.08], hero: [2.8, 0, -5.4, 2.3] },
   noc: { sky: ['#6a4f9e', '#3c2f78', '#191441'], sun: '#b9b4ff', power: 1.5, from: [4, 8, 6], fill: 0.62, skylight: '#9d8fe6', floor: '#2b2258', haze: ['#2c2260', 0.12], hero: [3.1, 3.1, -11, 2.4] },
 };
 
