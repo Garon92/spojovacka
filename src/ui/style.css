@@ -366,7 +366,15 @@
 .mode__pic .patch.is-empty { color: #5a3410; }
 .mode__text { display: grid; gap: 2px; font-size: 1rem; }
 .mode__text small { font-weight: 650; font-size: 0.82rem; opacity: 0.94; }
-@media (max-width: 360px) { .mode__text { font-size: 0.9rem; } }
+@media (max-width: 380px) { .mode__text { font-size: 0.9rem; } }
+/* the smallest phone, upright, with the bars of the browser */
+@media (orientation: portrait) and (max-height: 620px) {
+  .title__beside { top: 37vh; height: 26vh; }
+  .title__menu { bottom: calc(var(--safe-b) + 14px); gap: 10px; }
+  .go { min-height: 66px; font-size: 1.9rem; }
+  .mode { min-height: 104px; padding-block: 7px 8px; }
+  .mode__pic, .mode__pic .patch { font-size: 50px; }
+}
 @media (orientation: landscape) {
   .title__name { left: 4vw; right: 4vw; top: calc(var(--safe-t) + 13vh); height: 38vh; }
   .title__beside { left: 63vw; right: 7vw; top: 50vh; height: 43vh; }
@@ -428,10 +436,12 @@
 .card__stitches .ico { font-size: 42px; }
 .card__stitches small { font-size: 0.95rem; font-weight: 650; }
 .card__go { justify-self: stretch; min-height: 64px; font-size: 1.6rem; border-radius: 22px; }
-.pets { display: grid; justify-items: center; gap: 4px; max-width: 100%; }
-.pets__row { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
-.pets__one { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; border: 2.5px dashed transparent; transition: scale 0.15s; }
-.pets__one .ico { font-size: 44px; }
+/* in one row where they fit, in two even ones where they do not */
+.pets { container-type: inline-size; justify-self: stretch; display: grid; justify-items: center; gap: 4px; --in-row: var(--half); --one: 52px; }
+.pets__row { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; width: min(100%, calc(var(--in-row) * (var(--one) + 4px))); }
+.pets__one { width: min(var(--one), calc(98cqw / var(--in-row) - 4px)); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; border: 2.5px dashed transparent; transition: scale 0.15s; }
+.pets__one .ico { font-size: min(calc(var(--one) * 0.85), calc(82cqw / var(--in-row))); }
+@container (min-width: 380px) { .pets__row, .pets__one { --in-row: var(--all); } }
 .pets__one.is-on { border-color: var(--red); background: rgb(255 255 255 / 0.55); scale: 1.06; }
 .pets__skill { font-size: 0.98rem; font-weight: 560; min-height: 2.5em; display: block; text-wrap: balance; }
 
@@ -476,8 +486,7 @@
   .card__name { font-size: 1.4rem; }
   .card__go { min-height: 48px; font-size: 1.25rem; }
   .wants .ico, .card__stitches .ico { font-size: 34px; }
-  .pets__one { width: 40px; height: 40px; }
-  .pets__one .ico { font-size: 34px; }
+  .pets { --in-row: var(--all); --one: 40px; }
   .pets__skill { font-size: 0.86rem; min-height: 0; }
 }
 
@@ -537,6 +546,15 @@
   .day .patch { font-size: clamp(30px, 8.6vh, 58px); }
 }
 @media (orientation: landscape) and (max-height: 560px) { .month { padding: 12px 16px; } .day { aspect-ratio: auto; height: 11vh; } .day .patch { font-size: 11vh; } .day__empty { width: auto; height: 78%; } .today { gap: 6px; } }
+@media (orientation: landscape) and (max-height: 360px) {
+  .month { padding: 7px 14px 8px; }
+  .month__head { margin-bottom: 0; }
+  .month__head .round { height: 34px; width: 40px; }
+  .month__name { font-size: 1.15rem; }
+  .month__grid { gap: 1px 3px; }
+  .day { height: 9.4vh; }
+  .day .patch { font-size: 9.4vh; }
+}
 
 .page__in--basket { display: grid; gap: 12px; align-content: start; justify-items: center; }
 .page__in--basket > :not(.part) { width: min(100%, 980px); }
@@ -595,7 +613,7 @@
 .offer__say { font-size: 1.1rem; }
 .offer__pic { font-size: 150px; margin: -10px 0; }
 .offer__best { font-size: 1.1rem; }
-.offer__pets { display: grid; gap: 6px; padding-top: 8px; }
+.offer__pets { display: grid; justify-self: stretch; justify-items: center; gap: 6px; padding-top: 8px; }
 .medals { display: flex; justify-content: center; gap: 18px; }
 .medals li { display: grid; justify-items: center; opacity: 0.55; }
 .medals li.is-on { opacity: 1; }

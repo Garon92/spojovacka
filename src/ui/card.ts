@@ -42,7 +42,8 @@ export function petRow(stars: number, now: PetId, pick: (id: PetId) => void): HT
     } }, icon(`p-${p.id}`)),
   );
   say(now);
-  return h('div', { class: 'pets' }, h('div', { class: 'pets__row' }, ...list), text);
+  const n = list.length;
+  return h('div', { class: 'pets', style: `--all:${n};--half:${n > 5 ? Math.ceil(n / 2) : n}` }, h('div', { class: 'pets__row' }, ...list), text);
 }
 
 export class LevelCard {
