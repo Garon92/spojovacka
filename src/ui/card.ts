@@ -96,11 +96,12 @@ export type Answer = 'next' | 'again' | 'home' | 'end';
 
 export class ResultCard {
   private readonly body = h('div', { class: 'card__in' });
+  private readonly actions = h('div', { class: 'card__actions' });
   readonly panel = h('div', { class: 'panel card card--done' });
   readonly el = h('section', { class: 'near near--done', 'aria-label': 'Výsledek' }, this.panel);
 
   constructor(private readonly answer: (a: Answer) => void, private readonly take: (p: PetId) => void) {
-    this.panel.append(this.body);
+    this.panel.append(this.body, this.actions);
   }
 
   show(o: Outcome): void {
@@ -118,14 +119,13 @@ export class ResultCard {
       o.helped && o.stars < 3 ? h('p', { class: 'card__hint' }, 'Třetí hvězda je jen za šití bez babiččiných stehů.') : h('span', { hidden: true }),
       ...(news.length ? [h('ul', { class: 'newslist' }, ...news)] : []),
       o.world !== null ? h('p', { class: 'card__world' }, icon(`v${o.world * 10 + 9}`), h('span', null, 'Otevírá se ', h('b', null, WORLDS[o.world]!.name), '!')) : h('span', { hidden: true }),
-      h(
-        'div',
-        { class: 'card__actions' },
-        felt(o.end ? 'Celá deka!' : last ? 'Na deku' : 'Další díra', () => this.answer(o.end ? 'end' : last ? 'home' : 'next'), { cls: 'card__go', color: 'var(--red)', sound: 'go', focus: true }),
-        felt('Znovu', () => this.answer('again'), { cls: 'felt--ink' }),
-        last && !o.end ? null : felt('Deka', () => this.answer('home'), { cls: 'felt--ink', sound: 'back' }),
-      ),
     );
+    this.actions.replaceChildren(
+      felt(o.end ? 'Celá deka!' : last ? 'Na deku' : 'Další díra', () => this.answer(o.end ? 'end' : last ? 'home' : 'next'), { cls: 'card__go', color: 'var(--red)', sound: 'go', focus: true }),
+      felt('Znovu', () => this.answer('again'), { cls: 'felt--ink' }),
+      ...(last && !o.end ? [] : [felt('Deka', () => this.answer('home'), { cls: 'felt--ink', sound: 'back' })]),
+    );
+    this.body.scrollTop = 0;
     this.panel.classList.remove('is-in');
   }
   /** The thing stands there, now the panel may come. */

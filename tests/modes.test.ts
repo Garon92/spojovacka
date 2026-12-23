@@ -62,17 +62,17 @@ describe('vyšívání', () => {
     }
     expect(Object.keys(FAMILY).sort()).toEqual(Object.keys(THREADS).sort());
   });
-  it('knoflík vyšívá svou barvou a přebytečný pomůže jinde', () => {
+  it('knoflík vyšije křížek své barvy, duhový jich přidá víc', () => {
     const w = new Work(PATTERNS[0]!);
     const yellow = w.need(2);
     const first = w.sew(2);
-    expect(first).toHaveLength(3);
+    expect(first.length).toBeGreaterThan(0);
     expect(first.every((i) => w.cells[i]!.color === 2 && w.has(i))).toBe(true);
-    expect(w.left(2)).toBe(yellow - 3);
-    // blue is not in the sunflower, so it helps with one cross of what is missing most
+    expect(w.left(2)).toBe(yellow - first.length);
+    // blue is not in the sunflower
     expect(w.need(1)).toBe(0);
-    expect(w.sew(1)).toHaveLength(1);
-    expect(w.sew(-1)).toHaveLength(1);
+    expect(w.sew(1)).toEqual([]);
+    expect(w.sew(-1)).toHaveLength(6);
     let n = 0;
     while (!w.done && n++ < 999) w.sew(n % 6);
     expect(w.done).toBe(true);
@@ -94,6 +94,8 @@ describe('vyšívání', () => {
       const w = new Work(p);
       const best = [0, 1, 2, 3, 4, 5].reduce((a, b) => (w.need(b) > w.need(a) ? b : a));
       expect(box).toContain(best);
+      // every cross has its button
+      for (let c = 0; c < 6; c++) if (w.need(c)) expect(box).toContain(c);
       const g = start(embroideryRules(p), 5);
       expect(isWon(g)).toBe(false);
       expect(isLost(g)).toBe(false);
@@ -121,7 +123,7 @@ describe('šicí stroj', () => {
     expect(r.heat).toBe(0);
     expect(r.left).toBeCloseTo(SECONDS - 30, 5);
   });
-  it('skončí po devadesáti sekundách a za kouzelné věci přidá', () => {
+  it('skončí po minutě a za kouzelné věci přidá, ale ne donekonečna', () => {
     const r = new Rush();
     expect(r.step(5)).toBe(true);
     expect(r.left).toBe(SECONDS);
@@ -129,13 +131,18 @@ describe('šicí stroj', () => {
     r.made('rainbow');
     r.made('bow');
     expect(r.left).toBe(SECONDS + 4);
-    expect(r.step(SECONDS + 5)).toBe(false);
+    for (let i = 0; i < 99; i++) r.made('needle');
+    expect(r.left).toBe(SECONDS * 2);
+    expect(r.made('rainbow')).toBe(0);
+    expect(r.step(SECONDS * 2 + 1)).toBe(false);
   });
   it('měří česky', () => {
     expect(metresText(12.34)).toBe('12,3 m');
     expect(metresText(128.4)).toBe('128 m');
     expect(medal(5)).toBe(0);
-    expect(medal(18)).toBe(2);
+    expect(medal(12)).toBe(1);
+    expect(medal(69)).toBe(2);
+    expect(medal(70)).toBe(3);
     expect(hasMove(start(RUSH, 1).board)).toBe(true);
   });
 });
@@ -181,7 +188,7 @@ describe('nášivky na bundu', () => {
     expect(new Set(BADGES.map((b) => b.id)).size).toBe(BADGES.length);
     expect(earned(none)).toEqual([]);
     const total = { ...noCounts(), sewn: 10000, combos: 50, whole: 1, chain: 9, moths: 100, toys: 50, made: { needle: 1, pompom: 1, rainbow: 1, bow: 1 } };
-    const much: Sum = { stars: Array(50).fill(3), total, game: { counts: total, left: 0, helped: false }, pictures: 24, metres: 20, streak: 7, patches: 30 };
+    const much: Sum = { stars: Array(50).fill(3), total, game: { counts: total, left: 0, helped: false }, pictures: 24, metres: 40, streak: 7, patches: 30 };
     expect([...new Set([...earned(much), ...earned({ ...much, game: { counts: total, left: 14, helped: false } })])]).toHaveLength(BADGES.length);
   });
 });

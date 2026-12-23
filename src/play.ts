@@ -490,7 +490,7 @@ export class Play {
       if (!work && !this.o.rush) this.recount();
       this.told = g.score;
     }
-    this.pace = 1;
+    this.pace = this.o.rush ? 1.5 : 1;
     this.o.sewn();
     if (work?.done) return this.finish('Hotovo!');
     if (isWon(g)) return this.finish(g.boss ? 'Kšá!' : 'Zašito!');

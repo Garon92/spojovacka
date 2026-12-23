@@ -20,6 +20,6 @@ export const TIPS: Record<Tip | 'kolo' | 'kriz' | 'stroj', readonly string[]> = 
   pin: ['Přišpendlený knoflík se nehne. <b>Spoj ho s ostatními</b> tam, kde je.'],
   zip: ['Zip se rozepne, když <b>spojuješ knoflíky vedle jezdce</b>.'],
   kolo: ['{zvire} má kolo roztočené naplno. <b>{klepni} na něj!</b>'],
-  kriz: ['Knoflíky v barvách obrázku vyšijí <b>tři křížky</b>, ostatní jeden. Nikam se nespěchá.'],
+  kriz: ['Každý knoflík vyšívá <b>svou barvou</b>. Nikam se nespěchá.', 'Obrázek můžeš kdykoli <b>odložit</b> a dodělat jindy.'],
   stroj: ['Čím rychleji spojuješ, tím <b>rychleji stroj šije</b>. Kouzelné věci přidají vteřiny.'],
 };
