@@ -45,7 +45,7 @@ const KINDS = {
   satin: { weave: 'satin', tile: 0.55, bump: 0.8, rough: 0.45, fuzz: 0.12, deep: 0.45 },
   curls: { weave: 'curls', tile: 1, bump: 1, rough: 0.96, fuzz: 0.35, deep: 0.55 },
   fur: { weave: 'fur', tile: 0.9, bump: 0.9, rough: 0.9, fuzz: 0.42, deep: 0.45 },
-  sequins: { weave: 'sequins', tile: 0.8, bump: 1, rough: 0.22, metal: 0.75, deep: 0.3 },
+  sequins: { weave: 'sequins', tile: 0.8, bump: 1, rough: 0.24, metal: 0.42, deep: 0.3, jelly: 0.18 },
   wood: { weave: 'wood', tile: 1, bump: 0.35, rough: 0.55, deep: 0.35 },
   wicker: { weave: 'wicker', tile: 0.7, bump: 1, rough: 0.8, deep: 0.65 },
   plastic: { weave: 'smooth', tile: 1, bump: 0, rough: 0.22 },
