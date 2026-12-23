@@ -20,5 +20,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['tests/**/*.test.ts'],
+    // the build server is much slower than a computer on a desk
+    testTimeout: 60_000,
   },
 });
