@@ -11,6 +11,8 @@ import { head } from './parts';
 export interface MapHooks {
   open: (id: number) => void;
   back: () => void;
+  /** another fabric is under the camera */
+  world: () => void;
 }
 const FACES = [9, 19, 29, 39, 49];
 
@@ -24,13 +26,13 @@ export class MapPage {
   readonly el: HTMLElement;
   /** our own scrolling is not a finger */
   private own = 0;
-  private world = -1;
+  world = -1;
   private tall = false;
   private last = '';
   private dragged = 0;
   blanket: Blanket | null = null;
 
-  constructor(o: MapHooks) {
+  constructor(private readonly o: MapHooks) {
     this.holes = LEVELS.map((l) => h('button', { type: 'button', class: 'hole', 'data-sound': 'none', onclick: () => this.dragged < 7 && o.open(l.id) }) as HTMLButtonElement);
     this.scroller = h('div', { class: 'map__scroll' }, this.long, h('div', { class: 'map__stick' }, ...this.holes));
     this.chips = WORLDS.map((w, i) => h('button', { type: 'button', class: 'chip', 'aria-label': w.name, title: w.name, 'data-sound': 'slide', onclick: () => this.goTo((i + 0.45) * LONG) }, icon(`v${FACES[i]}`)) as HTMLButtonElement);
@@ -145,6 +147,7 @@ export class MapPage {
       this.world = world;
       this.name.textContent = WORLDS[world]!.name;
       this.chips.forEach((c, i) => c.classList.toggle('is-on', i === world));
+      this.o.world();
     }
     if (key === this.last) return;
     this.last = key;

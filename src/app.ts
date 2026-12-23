@@ -93,7 +93,7 @@ export class App {
       basket: () => ui.go('kosik'),
       settings: () => this.settings(),
     });
-    this.map = new MapPage({ open: (id) => this.openHole(id), back });
+    this.map = new MapPage({ open: (id) => this.openHole(id), back, world: () => this.music() });
     this.card = new LevelCard({ play: () => void this.start({ kind: 'dira', id: this.card.id }), back, pet: (id) => this.choose(id) });
     this.result = new ResultCard((a) => this.answer(a), (p) => {
       this.choose(p);
@@ -196,8 +196,16 @@ export class App {
   /** what waits for the zip */
   private opened: (() => void) | null = null;
 
+  /** How fast somebody runs in the wheel that is in the picture. */
+  private get running(): number {
+    if (this.zipped || this.ui.covered || this.still) return 0;
+    const wheel = this.look === 'titul' ? this.title?.wheel : this.look === 'hra' ? this.play?.place.wheel : null;
+    return wheel?.pet.speed ?? 0;
+  }
+
   private frame(dt: number): void {
     this.input.tick(dt);
+    this.sound.tick(dt, this.ui.current === 'hra' && this.play ? this.play.mood : null, this.running);
     if (this.still && this.dirty <= 0) return;
     this.dirty--;
     const go = this.zipped ? 0 : dt;
@@ -329,8 +337,11 @@ export class App {
     const j = this.job;
     const playing = current === 'hra' || current === 'konec';
     const id = j.kind === 'dira' ? j.id : j.kind === 'den' ? dailyLevel(j.key).id : 0;
-    const world = playing ? WORLDS[LEVELS[id]!.world]!.id : current === 'uroven' ? WORLDS[LEVELS[this.card.id]!.world]!.id : this.here;
-    this.sound.scene({ page: current ?? 'titul', world, kind: playing ? j.kind : null, boss: playing && j.kind === 'dira' && isBoss(j.id), covered });
+    const over = (i: number): WorldId => WORLDS[LEVELS[i]!.world]!.id;
+    const card = current === 'uroven';
+    const world = playing || (current === 'vysledek' && j.kind === 'dira') ? over(id) : card ? over(this.card.id) : current === 'deka' && this.map.world >= 0 ? WORLDS[this.map.world]!.id : this.here;
+    const boss = playing ? j.kind === 'dira' && isBoss(j.id) : card && isBoss(this.card.id);
+    this.sound.scene({ page: current ?? 'titul', world, kind: playing ? j.kind : null, boss, covered });
   }
 
   private watch(): void {

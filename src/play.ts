@@ -9,7 +9,7 @@ import { petOf, type PetId } from './game/pets';
 import { allowed, finale, help, play, ready } from './game/play';
 import { Rng } from './game/rng';
 import { metresText, type Rush } from './game/rush';
-import { isLost, isWon, start, type Counts, type Game, type Goal, type Rules } from './game/state';
+import { isLost, isWon, progress, start, type Counts, type Game, type Goal, type Rules } from './game/state';
 import type { Result } from './game/steps';
 import type { Stage } from './kit/game/three/stage';
 import { Hanging, type Box, type Helper } from './scene/hanging';
@@ -554,6 +554,12 @@ export class Play {
     this.o.won({ score: g.score, counts: g.counts, left: this.wonLeft, helped: this.helped, moves: g.moves });
   }
 
+  /** What the band should know. */
+  get mood(): { done: number; gear?: number } {
+    const { work, rush } = this.o;
+    if (rush) return { done: 0, gear: rush.gear };
+    return { done: work ? 1 - work.missing / work.total : progress(this.g) };
+  }
   /** Is there something to lose? */
   get running(): boolean {
     return this.phase !== 'end' && this.g.moves > 0;
