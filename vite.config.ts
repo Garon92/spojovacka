@@ -1,6 +1,6 @@
 import { defineConfig } from 'vitest/config';
 import { VitePWA } from 'vite-plugin-pwa';
-import { g92NotFoundPage, g92Pwa } from './src/kit/pwa.ts';
+import { g92NotFoundPage, g92Pwa, g92Renew } from './src/kit/pwa.ts';
 
 export default defineConfig({
   base: '/spojovacka/',
@@ -13,8 +13,10 @@ export default defineConfig({
         themeColor: '#e9d9bd',
         backgroundColor: '#e9d9bd',
         maxFileSizeMB: 3,
+        renew: true,
       }),
     ),
+    g92Renew(),
     g92NotFoundPage('spojovacka'),
   ],
   test: {

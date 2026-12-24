@@ -18,6 +18,7 @@ import { h } from './kit/dom';
 import { GameUi } from './kit/game/ui';
 import { Stage } from './kit/game/three/stage';
 import { prefersReducedMotion, subscribeSettings } from './kit/settings';
+import { renewWhen } from './kit/game/renew';
 import { Play, type End, type Setup } from './play';
 import { Blanket } from './scene/blanket';
 import type { Box } from './scene/place';
@@ -112,6 +113,7 @@ export class App {
   }
 
   async boot(): Promise<void> {
+    renewWhen(() => this.ui.current === 'titul' && !this.ui.covered);
     await Promise.all([this.zip.ready(), document.fonts.load('800 20px "Grandstander Variable"', 'Hrát'), document.fonts.load('800 20px "Grandstander Variable"', 'ěšč')]).catch(() => undefined);
     this.zip.shut();
     this.motion();
