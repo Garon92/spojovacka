@@ -125,7 +125,8 @@ export class App {
     const boot = this.root.querySelector('.boot');
     boot?.classList.add('is-gone');
     setTimeout(() => boot?.remove(), 500);
-    await this.unzip();
+    // a link straight to the sewing opens the zip by itself
+    if (!this.turning) await this.unzip();
     this.sound.load();
   }
 
@@ -385,10 +386,14 @@ export class App {
     if (this.play) this.play.place.calm = calm;
   }
 
-  /** garon.cz/spojovacka/#vysivani, #stroj, #den, #kosik, #deka; links to the old game keep their meaning */
+  /** garon.cz/spojovacka/#hrat sews the next hole right away; #vysivani, #stroj, #den, #kosik, #deka; links to the old game keep their meaning */
   private hash(): boolean {
     const asked = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
     const id = OLD_LINKS[asked] ?? asked;
+    if (id === 'hrat') {
+      void this.start({ kind: 'dira', id: this.coming });
+      return true;
+    }
     if (id === 'deka') {
       this.show('deka');
       this.ui.go('deka');
@@ -409,12 +414,17 @@ export class App {
 
   // ---------------------------------------------------------------- the way to a hole
 
+  /** The hole that is on; the last one when all of them are sewn. */
+  private get coming(): number {
+    return Math.min(LEVELS.length - 1, next(this.save.stars));
+  }
+
   /** Hrát: straight to the next hole; the very first time through the story. */
   private setOut(): void {
     if (this.turning) return;
     if (!this.save.knows('pribeh:zacatek')) return void this.tell('zacatek', () => {
       this.save.learn('pribeh:zacatek');
-      void this.start({ kind: 'dira', id: 0 });
+      void this.start({ kind: 'dira', id: this.coming });
     });
     const id = next(this.save.stars);
     void this.turn(() => {
